@@ -1,5 +1,6 @@
 ## Spécificités
-Le signal GPS n'étant pas garanti tout au long d'un parcours, je ne calcule pas la force exercée par le cycliste pour réaliser un dénivelé mais directement l'énergie potentielle requise. Les forces de frottement de l'air et des pneus sont calculées car ne nécessitent
+
+Le signal GPS n'étant pas garanti tout au long d'un parcours, je ne calcule pas la force exercée par le cycliste pour réaliser un dénivelé mais directement l'énergie potentielle requise. Les forces de frottement de l'air et des pneus ne peuvent être calculées qu'avec la vitesse du vélo. En cas de perte momentanées du signal GPS, des mesures de [correction](https://github.com/Leowrin/bikecomputer/wiki/Calculs#correction-de-la-position-et-de-la-vitesse) peuvent être faite. Je fais l'hypothèse que dans la région, la majorité de l'énergie nécessaire vient du relief, et pas de la résistance au vent. 
 
 ## Formules
 
@@ -9,7 +10,6 @@ Le signal GPS n'étant pas garanti tout au long d'un parcours, je ne calcule pas
 ou le graphe GeoGebra interactif que j'ai réalisé : https://www.geogebra.org/m/nxqevdnj
 
 ## Correction des mesures
-### Correction du dénivelé
 Le signal GPS, et la pression barométrique sont des mesures fortement soumises à des erreurs aléatoires.
 ![Variation de l'altitude mesurée, par rapport à un point stationaire](https://github.com/Leowrin/bikecomputer/blob/838127b60191603034ec4ca45707d9925986ca08/logs/2021_11_21_13_23/deltaH.svg)
 
@@ -18,5 +18,3 @@ Comme présenté dans la figure ci-dessus, l'altitude mesurée varie plus fortem
 ![](https://github.com/Leowrin/bikecomputer/blob/838127b60191603034ec4ca45707d9925986ca08/logs/2021_11_21_13_23/energy_comparison.svg)
 ![](https://github.com/Leowrin/bikecomputer/blob/838127b60191603034ec4ca45707d9925986ca08/logs/2021_11_21_13_48/energy_comparison.svg)
 ![](https://github.com/Leowrin/bikecomputer/blob/838127b60191603034ec4ca45707d9925986ca08/logs/2021_11_21_14_18/energy_comparison.svg)
-
-### correction de la position et de la vitesse
