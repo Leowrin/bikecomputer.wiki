@@ -9,5 +9,5 @@ Une fois les données enregistrées, l’exécutable `compute` est lancé, il cr
 
 C'est finalement `plotter.py` qui est lancé, il met sous forme de graphe les données calculées à l'étape précédente.
 
-## Acquisition des données
+### Acquisition des données
 Le RaspberryPi est connecté à un module GPS NEO-6M via protocole UART. La fréquence de transmission de base est de 1Hz, elle est gardée, car utile pour faciliter les calculs. A chaque fois que le RaspberryPi reçoit un message du NEO-6M (avec ou sans position GPS acquise), il sample la pression atmosphérique grâce au capteur barométrique bmp280, avec lequel il communique via protocole I2C. Le module GPS a ainsi également un rôle d'horloge. Si un signal GPS est acquis, les degrés-minutes sont convertit en degrés-décimaux. Ces degrés sont ensuite enregistrés avec la pression. 
