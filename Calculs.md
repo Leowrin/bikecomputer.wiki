@@ -24,3 +24,7 @@ Comme présenté dans la figure ci-dessus, l'altitude mesurée varie plus fortem
 ![](https://github.com/Leowrin/bikecomputer/blob/838127b60191603034ec4ca45707d9925986ca08/logs/2021_11_21_14_18/energy_comparison.svg)
 
 Alors que l'énergie pour le déplacement mesuré par GPS varie significativement, l'énergie "mesurée" par le capteur barométrique est quasi-constante au cours du temps et fidèle entre les répliques. Une mesure de correction relativement simple peut alors être réalisée. En additionnant à la courbe de l'énergie une courbe de signe opposé à celles illustrées ci dessus, nous devrions avoir une meilleure estimation de l'énergie dépensée sur un trajet. La courbe de compensation est légèrement inférieur à la pente la plus faible observée sur plusieurs mesures, afin de ne pas sous estimer l'effort.
+
+
+
+### position et vitesse
