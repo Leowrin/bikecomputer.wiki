@@ -3,9 +3,9 @@ Le RaspberryPi est connecté à un capteur barométrique ainsi qu'à un module G
 Ces données sont enregistrées puis utilisées pour calculer le travail fournit par le cycliste, ainsi que la puissance délivrée à chaque instant.
 
 ## Principe de fonctionnement
-Un script python (`logger.py`) se lance au boot du RaspberryPi, il tourne en boucle infinie. Lorsque l'utilisateur met à terre le pin record_switch (default=36), le programme enregistre les données GPS et barométriques toutes les secondes. Lorsque l'utilisateur déconnecte le pin record_switch du GND, le programme enregistre toutes les données sur un fichier `logged_data.csv` dans la structure suivante : `/home/pi/bikecomputer/logs/<DATE>/logged_data.csv`. 
+Un script python (`logger.py`) se lance au boot du RaspberryPi, il tourne en boucle infinie. Lorsque l'utilisateur met à terre le pin GPIO 16 (board no°36), le programme enregistre les données GPS et barométriques toutes les secondes. Lorsque l'utilisateur déconnecte le pin du GND, le programme enregistre toutes les données sur un fichier `logged_data.csv` dans la structure suivante : `/home/pi/bikecomputer/logs/<DATE>/logged_data.csv`. 
 
-Une fois les données enregistrées, l’exécutable `compute` est lancé, il crée un fichier nommé `computed_data.csv` (structure du .csv) qui contient toutes les données nécessaire à la prochaine étape.
+Une fois les données enregistrées, l’exécutable `gps` est lancé, il crée un fichier nommé `computed_data.csv` (structure du .csv) qui contient toutes les données nécessaire à la prochaine étape.
 
 C'est finalement `plotter.py` qui est lancé, il met sous forme de graphe les données calculées à l'étape précédente.
 
