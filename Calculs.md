@@ -13,8 +13,10 @@ ou le graphe GeoGebra interactif que j'ai réalisé : https://www.geogebra.org/m
 Le signal GPS, et la pression barométrique sont des mesures fortement soumises à des erreurs aléatoires.
 ![Variation de l'altitude mesurée, par rapport à un point stationaire](https://github.com/Leowrin/bikecomputer/blob/838127b60191603034ec4ca45707d9925986ca08/logs/2021_11_21_13_23/deltaH.svg)
 
-Comme présenté dans la figure ci-dessus, l'altitude mesurée varie plus fortement pour le capteur GPS que pour le capteur barométrique. ce qui est une première raison à son utilisation. La deuxième raison, est que le capteur de pression est bien plus constant et fidèle. Ci dessous, nous pouvons voir trois tests de 1000 [s]. 
+Comme présenté dans la figure ci-dessus, l'altitude mesurée varie plus fortement pour le capteur GPS que pour le capteur barométrique. ce qui est une première raison à son utilisation. La deuxième raison, est que le capteur de pression est bien plus constant et fidèle. Ci dessous, nous pouvons voir trois graphiques représentant (en premier) la puissance nécessaire en chaque instant afin de réaliser le dénivelé mesuré par le capteur GPS et le capteur barométrique, pour une masse de 90kg. En dessous se trouve l'intégrale des puissance positives, à savoir l'énergie nécessaire pour déplacer une masse de 90kg sur tous les dénivelé positifs.
 
 ![](https://github.com/Leowrin/bikecomputer/blob/838127b60191603034ec4ca45707d9925986ca08/logs/2021_11_21_13_23/energy_comparison.svg)
 ![](https://github.com/Leowrin/bikecomputer/blob/838127b60191603034ec4ca45707d9925986ca08/logs/2021_11_21_13_48/energy_comparison.svg)
 ![](https://github.com/Leowrin/bikecomputer/blob/838127b60191603034ec4ca45707d9925986ca08/logs/2021_11_21_14_18/energy_comparison.svg)
+
+Alors que l'énergie pour le déplacement mesuré par GPS varie significativement, l'énergie "mesurée" par le capteur barométrique est quasi-constante au cours du temps et fidèle entre les répliques.
