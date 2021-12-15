@@ -41,3 +41,5 @@ exemple, sur l'image ci dessous nous pouvons voir un trajet avec quelques trous,
 Après interpolation des points manquants nous obtenons ceci:
 
 ![](https://github.com/Leowrin/bikecomputer/blob/ebb0fb3daeadae9fb65cff8d83b181972b1b2aa5/images/gps_corrected.svg)
+
+Cette méthode n'est pas parfaite, elle relie les points manquants par une droite. Or si la perte de donnée a lieu dans une courbe, cette méthode sous estime la distance parcourue. Néanmoins si cette sous estimation a lieu en descente, le cycliste ne fournit de toute manière pas de travail. Si elle a lieu en montée, la principale énergie du cycliste va à l'accumulation d'énergie potentielle, et la sous estimation du déplacement peut-être négligé (hypothèse).
