@@ -33,3 +33,11 @@ Dans la figure ci dessous, l'énergie calculée à partir du capteur barométriq
 La correction des pertes de signal GPS est faite relativement simplement. Si le signal GPS est perdu en cours de parcours, une droite est simulée entre le dernier et le premier point connu, les positions sont ensuite placées à équidistance entre eux, sur cette droite.
 
 Si le signal est perdu en début ou fin de parcours, les données manquantes sont remplacées par le premier ou le dernier point connu.
+
+exemple, sur l'image ci dessous nous pouvons voir un trajet avec quelques trous, qui correspondent à des pertes de signal GPS:
+
+![](https://github.com/Leowrin/bikecomputer/blob/ebb0fb3daeadae9fb65cff8d83b181972b1b2aa5/images/gps_to_correct.svg)
+
+Après interpolation des points manquants nous obtenons ceci:
+
+![](https://github.com/Leowrin/bikecomputer/blob/ebb0fb3daeadae9fb65cff8d83b181972b1b2aa5/images/gps_corrected.svg)
