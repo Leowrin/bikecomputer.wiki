@@ -30,3 +30,6 @@ Dans la figure ci dessous, l'énergie calculée à partir du capteur barométriq
 
 
 ### position et vitesse
+La correction des pertes de signal GPS est faite relativement simplement. Si le signal GPS est perdu en cours de parcours, une droite est simulée entre le dernier et le premier point connu, les positions sont ensuite placées à équidistance entre eux, sur cette droite.
+
+Si le signal est perdu en début ou fin de parcours, les données manquantes sont remplacées par le premier ou le dernier point connu.
