@@ -14,16 +14,18 @@ Le RaspberryPi est connecté à un module GPS NEO-6M via protocole UART. La fré
 
 ## Fichiers enregistrés
 ### logged_data.csv
-|variable de coordinates[i]:|latitude|longitude|altitude GPS|pression|
+|variable |latitude|longitude|altitude GPS|pression|
 |------------------------|--------|---------|------------|--------|
-|numéro de colonne [i]:  | 0      | 1       | 2          | 3      |
+|numéro de colonne [i]  | 0      | 1       | 2          | 3      |
+
+(correspond à la matrice coordinates dans `logger.py`)
 
 
 
 ### computed_data.csv
-|nom de variable dans le code C:|lv95X|deltaX|lv95Y|deltaY|deltaPos|distance|(altitude GPS)*|deltaHGPS|powergGPS|workgGPS|deltaHPres|powergPres|workgPres|power|sumEnergy|altimetry|
-|-------------------------------|-----|------|-----|------|--------|--------|---------------|---------|---------|--------|----------|----------|---------|-----|---------|---------|
-|numéro de colonne:             | 0   | 1    | 2   | 3    | 4      | 5      | 6             | 7       | 8       | 9      | 10       | 11       | 12      | 13  | 14      | 15      |
+|nom de variable dans le code C                      |lv95X|deltaX|lv95Y|deltaY|deltaPos|distance|(altitude GPS)*|deltaHGPS|powergGPS|workgGPS|deltaHPres|powergPres|workgPres|power|sumEnergy|altimetry|
+|----------------------------------------|-----|------|-----|------|--------|--------|---------------|---------|---------|--------|----------|----------|---------|-----|---------|---------|
+|numéro de colonne             | 0   | 1    | 2   | 3    | 4      | 5      | 6             | 7       | 8       | 9      | 10       | 11       | 12      | 13  | 14      | 15      |
 
 *n'est pas utilisée dans `compute.c`
 
