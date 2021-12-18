@@ -4,14 +4,27 @@ Le signal GPS n'étant pas garanti tout au long d'un parcours, je ne calcule pas
 
 ## Formules
 
-* Les coordonnées WGS84 sont converties en coordonnées lv95, grâce aux [formules](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwjX242zxNn0AhVl8LsIHWsUBAYQFnoECAIQAQ&url=https%3A%2F%2Fwww.swisstopo.admin.ch%2Fcontent%2Fswisstopo-internet%2Ffr%2Ftopics%2Fsurvey%2Freference-systems%2Fswitzerland%2F_jcr_content%2FcontentPar%2Ftabs%2Fitems%2Fdokumente_publikatio%2FtabPar%2Fdownloadlist%2FdownloadItems%2F516_1459343097192.download%2Fch1903wgs84_f.pdf&usg=AOvVaw2wCAyEdCP3e0GxUh4LbiW0) de swisstopo
-* La variation d'altitude peux se mesurer selon cette formule : ∆h[m] ~ ∆P[Pa] / 12
-* Pour les forces exercées par le cycliste, voir cette référence : https://www.sheldonbrown.com/rinard/aero/formulas.html, <br />
+### Coordonnées GPS et altitude
+
+* Les coordonnées WGS84 du GPS sont converties en coordonnées lv95, grâce aux [formules](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwjX242zxNn0AhVl8LsIHWsUBAYQFnoECAIQAQ&url=https%3A%2F%2Fwww.swisstopo.admin.ch%2Fcontent%2Fswisstopo-internet%2Ffr%2Ftopics%2Fsurvey%2Freference-systems%2Fswitzerland%2F_jcr_content%2FcontentPar%2Ftabs%2Fitems%2Fdokumente_publikatio%2FtabPar%2Fdownloadlist%2FdownloadItems%2F516_1459343097192.download%2Fch1903wgs84_f.pdf&usg=AOvVaw2wCAyEdCP3e0GxUh4LbiW0) de swisstopo
+* L'altitude ne peut pas se mesurer directement, car la pression peut varier au niveau de la mer. Par contre la variation d'altitude peux se mesurer selon cette formule : ∆h[m] ~ ∆P[Pa] / 12
+
+### Vitesse
+* Comme l’échantillonnage de la position et de l'altitude se fait une fois par seconde, la différence de position en mètre correspond à la vitesse en [m/s]
+
+### Forces et énergies
+* Les forces de frottement de l'air et de roulement sont données par ces formules
+  * Fa = 1/2 * cw * A * v²
+  * Fr = cr * m * g
+    > cw est le coefficient aérodynamique, A est la surface frontale du cycliste, v sa vitesse.
+    > cr est le coefficient de roulement.
+* Pour avoir un aperçu des valeurs que peuvent prendre ces coefficients, voir cette référence : https://www.sheldonbrown.com/rinard/aero/formulas.html, <br />
 ou le graphe GeoGebra interactif que j'ai réalisé : https://www.geogebra.org/m/nxqevdnj
+
 
 ## Correction des mesures
 
-### dénivelé
+### Dénivelé
 L'altitude par GPS et la différence de pression ont été envisagée mesurer une partie de l'énergie dépensée par le cycliste.
 Néanmoins, le signal GPS, et la pression barométrique sont des mesures fortement soumises à des erreurs aléatoires, et après analyse des données venant des deux capteurs, il semble que le capteur barométrique soit un meilleur choix pour la mesure du dénivelé.
 
@@ -29,7 +42,7 @@ Dans la figure ci dessous, l'énergie calculée à partir du capteur barométriq
 ![](https://github.com/Leowrin/bikecomputer/blob/b1e75aae1cf21141ba0350d3d10ed2afc679459e/images/correction_of_energy.svg)
 
 
-### position et vitesse
+### Position et vitesse
 La correction des pertes de signal GPS est faite relativement simplement. 
 
 - Si le signal GPS est perdu en cours de parcours, une droite est simulée entre le dernier et le premier point connu, les positions sont ensuite placées à équidistance entre eux, sur cette droite.
