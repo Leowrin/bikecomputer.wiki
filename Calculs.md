@@ -1,6 +1,6 @@
 ## Spécificités
 
-Le signal GPS n'étant pas garanti tout au long d'un parcours, je ne calcule pas la force exercée par le cycliste pour réaliser un dénivelé mais directement l'énergie potentielle requise. Les forces de frottement de l'air et des pneus ne peuvent être calculées qu'avec la vitesse du vélo. En cas de perte momentanées du signal GPS, des mesures de [correction](https://github.com/Leowrin/bikecomputer/wiki/Calculs#correction-des-mesures) peuvent être faite. Je fais l'hypothèse que dans la région, la majorité de l'énergie nécessaire vient du relief, et pas de la résistance au vent. 
+Le signal GPS n'étant pas garanti tout au long d'un parcours, je ne calcule pas la force exercée par le cycliste pour réaliser un dénivelé mais directement l'énergie potentielle requise. Les forces de frottement de l'air et des pneus ne peuvent être calculées qu'avec la vitesse du vélo. En cas de perte momentanées du signal GPS, des mesures de [correction](https://github.com/Leowrin/bikecomputer/wiki/Calculs#correction-des-mesures) peuvent être faite. Je fais l'hypothèse que dans la région, la majorité de l'énergie nécessaire vient du relief, et pas de la résistance au vent. Le calcul de l'énergie potentielle est donc prioritaire.
 
 ## Formules
 
