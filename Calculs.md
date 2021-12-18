@@ -12,7 +12,7 @@ Le signal GPS n'étant pas garanti tout au long d'un parcours, je ne calcule pas
 ### Vitesse
 * Comme l’échantillonnage de la position et de l'altitude se fait une fois par seconde, la différence de position en mètre correspond à la vitesse en [m/s]
 
-### Forces et énergies
+### Forces
 * Les forces de frottement de l'air et de roulement sont données par ces formules
   * Fa = 1/2 * cw * A * v²
   * Fr = cr * m * g
@@ -20,6 +20,12 @@ Le signal GPS n'étant pas garanti tout au long d'un parcours, je ne calcule pas
     > cr est le coefficient de roulement.
 * Pour avoir un aperçu des valeurs que peuvent prendre ces coefficients, voir cette référence : https://www.sheldonbrown.com/rinard/aero/formulas.html, <br />
 ou le graphe GeoGebra interactif que j'ai réalisé : https://www.geogebra.org/m/nxqevdnj
+
+
+### Puissance et énergie
+* L'énergie potentielle est calculée avec la formule Epot = m * g * ∆h
+* L'énergie due aux frottements est calculée en multipliant les forces de frottements par le déplacement
+* Alors que l'énergie s'accumule, la valeur de la puissance correspond à la différence d'énergie entre deux mesures. Cela vient du fait qu'elles sont faites chaque secondes.
 
 
 ## Correction des mesures
