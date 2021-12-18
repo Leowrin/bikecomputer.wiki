@@ -7,24 +7,24 @@ Le signal GPS n'étant pas garanti tout au long d'un parcours, je ne calcule pas
 ### Coordonnées GPS et altitude
 
 * Les coordonnées WGS84 du GPS sont converties en coordonnées lv95, grâce aux [formules](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwjX242zxNn0AhVl8LsIHWsUBAYQFnoECAIQAQ&url=https%3A%2F%2Fwww.swisstopo.admin.ch%2Fcontent%2Fswisstopo-internet%2Ffr%2Ftopics%2Fsurvey%2Freference-systems%2Fswitzerland%2F_jcr_content%2FcontentPar%2Ftabs%2Fitems%2Fdokumente_publikatio%2FtabPar%2Fdownloadlist%2FdownloadItems%2F516_1459343097192.download%2Fch1903wgs84_f.pdf&usg=AOvVaw2wCAyEdCP3e0GxUh4LbiW0) de swisstopo
-* L'altitude ne peut pas se mesurer directement, car la pression peut varier au niveau de la mer. Par contre la variation d'altitude peux se mesurer selon cette formule : ∆h[m] ~ ∆P[Pa] / 12
+* L'altitude ne peut pas se mesurer directement, car la pression peut varier au niveau de la mer. Par contre la variation d'altitude peux se mesurer selon cette formule : ∆h[m] ~ ∆P[Pa] / 12.
 
 ### Vitesse
-* Comme l’échantillonnage de la position et de l'altitude se fait une fois par seconde, la différence de position en mètre correspond à la vitesse en [m/s]
+* Comme l’échantillonnage de la position et de l'altitude se fait une fois par seconde, la différence de position en mètre correspond à la vitesse en [m/s].
 
 ### Forces
-* Les forces de frottement de l'air et de roulement sont données par ces formules
-  * Fa = 1/2 * cw * A * v²
-  * Fr = cr * m * g
+* Les forces de frottement de l'air et de roulement sont données par ces formules:
+  * Fa = 1/2 * cw * A * v².
+  * Fr = cr * m * g.
     > cw est le coefficient aérodynamique, A est la surface frontale du cycliste, v sa vitesse.
     > cr est le coefficient de roulement.
 * Pour avoir un aperçu des valeurs que peuvent prendre ces coefficients, voir cette référence : https://www.sheldonbrown.com/rinard/aero/formulas.html, <br />
-ou le graphe GeoGebra interactif que j'ai réalisé : https://www.geogebra.org/m/nxqevdnj
+ou le graphe GeoGebra interactif que j'ai réalisé : https://www.geogebra.org/m/nxqevdnj.
 
 
 ### Puissance et énergie
-* L'énergie potentielle est calculée avec la formule Epot = m * g * ∆h
-* L'énergie due aux frottements est calculée en multipliant les forces de frottements par le déplacement
+* L'énergie potentielle est calculée avec la formule Epot = m * g * ∆h.
+* L'énergie due aux frottements est calculée en multipliant les forces de frottements par le déplacement.
 * Alors que l'énergie s'accumule, la valeur de la puissance correspond à la différence d'énergie entre deux mesures. Cela vient du fait qu'elles sont faites chaque secondes.
 
 
@@ -36,7 +36,7 @@ Néanmoins, le signal GPS, et la pression barométrique sont des mesures forteme
 
 ![Variation de l'altitude mesurée, par rapport à un point stationaire](https://github.com/Leowrin/bikecomputer/blob/838127b60191603034ec4ca45707d9925986ca08/logs/2021_11_21_13_23/deltaH.svg)
 
-Comme présenté dans la figure ci-dessus, l'altitude mesurée varie plus fortement pour le capteur GPS que pour le capteur barométrique. ce qui est une première raison à son utilisation. La deuxième raison, est que le capteur de pression est bien plus constant et fidèle. Ci dessous, nous pouvons voir trois graphiques représentant (en premier) la puissance nécessaire en chaque instant afin de réaliser le dénivelé mesuré par le capteur GPS et le capteur barométrique, pour une masse de 90kg. En dessous se trouve l'intégrale des puissance positives, à savoir l'énergie nécessaire pour déplacer une masse de 90kg sur tous les dénivelés positifs.
+Comme présenté dans la figure ci-dessus, l'altitude mesurée varie plus fortement pour le capteur GPS que pour le capteur barométrique. C'est une première raison à son utilisation. La deuxième raison, est que le capteur de pression est bien plus constant et fidèle. Ci dessous, nous pouvons voir trois graphiques représentant (en premier) la puissance nécessaire en chaque instant afin de réaliser le dénivelé mesuré par le capteur GPS et le capteur barométrique, pour une masse de 90kg. En dessous se trouve l'intégrale des puissance positives, à savoir l'énergie nécessaire pour déplacer une masse de 90kg sur tous les dénivelés positifs.
 
 ![](https://github.com/Leowrin/bikecomputer/blob/838127b60191603034ec4ca45707d9925986ca08/logs/2021_11_21_13_23/energy_comparison.svg)
 ![](https://github.com/Leowrin/bikecomputer/blob/838127b60191603034ec4ca45707d9925986ca08/logs/2021_11_21_13_48/energy_comparison.svg)
