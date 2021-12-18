@@ -3,18 +3,18 @@ Le RaspberryPi est connecté à un capteur barométrique ainsi qu'à un module G
 Ces données sont enregistrées puis utilisées pour calculer le travail fournit par le cycliste, ainsi que la puissance délivrée à chaque instant.
 
 ## Principe de fonctionnement
-Un script python (`logger.py`) se lance au boot du RaspberryPi, il tourne en boucle infinie. Lorsque l'utilisateur met à terre le pin GPIO 16 (board no°36), le programme enregistre les données GPS et barométriques toutes les secondes. Lorsque l'utilisateur déconnecte le pin du GND, le programme enregistre toutes les données sur un fichier `logged_data.csv` dans la structure suivante : `/home/pi/bikecomputer/logs/<DATE>/logged_data.csv`. 
+Un script python (`logger.py`) se lance au boot du RaspberryPi, il tourne en boucle infinie. Lorsque l'utilisateur met à terre le pin GPIO 16 (par défault), le programme enregistre les données GPS et barométriques toutes les secondes. Lorsque l'utilisateur déconnecte le pin du GND, le programme enregistre toutes les données sur un fichier `logged_data.csv` dans la structure suivante : `/home/pi/bikecomputer/logs/<DATE>/logged_data.csv`. 
 
 Une fois les données enregistrées, l’exécutable `gps` est lancé, il crée un fichier nommé `computed_data.csv` qui contient toutes les données nécessaire à la prochaine étape.
 
 C'est finalement `plotter.py` qui est lancé, il met sous forme de graphe les données calculées à l'étape précédente.
 
 ## Acquisition des données
-Le RaspberryPi est connecté à un module GPS NEO-6M via protocole UART. La fréquence de transmission de base est de 1Hz, elle est gardée, car utile pour faciliter les calculs. A chaque fois que le RaspberryPi reçoit un message du NEO-6M (avec ou sans position GPS acquise), il sample la pression atmosphérique grâce au capteur barométrique bmp280, avec lequel il communique via protocole I2C. Le module GPS a ainsi également un rôle d'horloge. Si un signal GPS est acquis, les degrés-minutes sont convertit en degrés-décimaux. Ces degrés sont ensuite enregistrés avec la pression. 
+Le RaspberryPi est connecté à un module GPS NEO-6M via protocole UART. La fréquence de transmission de base est de 1Hz, elle est gardée, car utile pour faciliter les calculs. Donc à chaque seconde, le RaspberryPi reçoit un message du NEO-6M (avec ou sans position GPS acquise) sous la norme [NMEA 0183](https://fr.wikipedia.org/wiki/NMEA_0183). Cela lui donne le signal pour échantillonner la pression atmosphérique grâce au capteur barométrique bmp280, avec lequel il communique via protocole I2C. Le module GPS a donc un rôle d'horloge. Si un signal GPS est acquis, les degrés-minutes reçus sont converti en degrés-décimaux. Ces degrés sont ensuite enregistrés avec la pression. 
 
 ## Fichiers enregistrés
 ### logged_data.csv
-|variable coordinates[i]:|latitude|longitude|altitude GPS|pression|
+|variable de coordinates[i]:|latitude|longitude|altitude GPS|pression|
 |------------------------|--------|---------|------------|--------|
 |numéro de colonne [i]:  | 0      | 1       | 2          | 3      |
 
