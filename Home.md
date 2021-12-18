@@ -23,8 +23,8 @@ Le RaspberryPi est connecté à un module GPS NEO-6M via protocole UART. La fré
 
 
 ### computed_data.csv
-|nom de variable dans le code C                      |lv95X|deltaX|lv95Y|deltaY|deltaPos|distance|(altitude GPS)*|deltaHGPS|powergGPS|workgGPS|deltaHPres|powergPres|workgPres|power|sumEnergy|altimetry|
-|----------------------------------------|-----|------|-----|------|--------|--------|---------------|---------|---------|--------|----------|----------|---------|-----|---------|---------|
+|nom de variable dans le code C|lv95X|deltaX|lv95Y|deltaY|deltaPos|distance|(altitude GPS)*|deltaHGPS|powergGPS|workgGPS|deltaHPres|powergPres|workgPres|power|sumEnergy|altimetry|
+|------------------------------|-----|------|-----|------|--------|--------|---------------|---------|---------|--------|----------|----------|---------|-----|---------|---------|
 |numéro de colonne             | 0   | 1    | 2   | 3    | 4      | 5      | 6             | 7       | 8       | 9      | 10       | 11       | 12      | 13  | 14      | 15      |
 
 *n'est pas utilisée dans `compute.c`
