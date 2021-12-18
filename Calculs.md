@@ -1,6 +1,6 @@
 ## Spécificités
 
-Le signal GPS n'étant pas garanti tout au long d'un parcours, je ne calcule pas la force exercée par le cycliste pour réaliser un dénivelé mais directement l'énergie potentielle requise. Les forces de frottement de l'air et des pneus ne peuvent être calculées qu'avec la vitesse du vélo. En cas de perte momentanées du signal GPS, des mesures de [correction](https://github.com/Leowrin/bikecomputer/wiki/Calculs#correction-des-mesures) peuvent être faite. Je fais l'hypothèse que dans la région, la majorité de l'énergie nécessaire vient du relief, et pas de la résistance au vent. Le calcul de l'énergie potentielle est donc prioritaire.
+Le signal GPS n'étant pas garanti tout au long d'un parcours, je ne calcule pas la force exercée par le cycliste pour réaliser un dénivelé mais directement l'énergie potentielle requise. Les forces de frottement de l'air et des pneus ne peuvent être calculées qu'avec la vitesse du vélo. En cas de perte momentanée du signal GPS, des mesures de [correction](https://github.com/Leowrin/bikecomputer/wiki/Calculs#correction-des-mesures) peuvent être faites. Je fais l'hypothèse que dans la région, la majorité de l'énergie nécessaire vient du relief, et pas de la résistance au vent. Le calcul de l'énergie potentielle est donc prioritaire.
 
 ## Formules
 
@@ -10,7 +10,7 @@ Le signal GPS n'étant pas garanti tout au long d'un parcours, je ne calcule pas
 * L'altitude ne peut pas se mesurer directement, car la pression peut varier au niveau de la mer. Par contre la variation d'altitude peux se mesurer selon cette formule : ∆h[m] ~ ∆P[Pa] / 12.
 
 ### Vitesse
-* Comme l’échantillonnage de la position et de l'altitude se fait une fois par seconde, la différence de position en mètre correspond à la vitesse en [m/s].
+* Comme l’échantillonnage de la position et de l'altitude se fait une fois par seconde, la différence de position en mètres correspond à la vitesse en [m/s].
 
 ### Forces
 * Les forces de frottement de l'air et de roulement sont données par ces formules:
@@ -31,7 +31,7 @@ ou le graphe GeoGebra interactif que j'ai réalisé : https://www.geogebra.org/m
 ## Correction des mesures
 
 ### Dénivelé
-L'altitude par GPS et la différence de pression ont été envisagée mesurer une partie de l'énergie dépensée par le cycliste.
+L'altitude GPS et la différence de pression ont été envisagées pour mesurer une partie de l'énergie dépensée par le cycliste.
 Néanmoins, le signal GPS, et la pression barométrique sont des mesures fortement soumises à des erreurs aléatoires, et après analyse des données venant des deux capteurs, il semble que le capteur barométrique soit un meilleur choix pour la mesure du dénivelé.
 
 ![Variation de l'altitude mesurée, par rapport à un point stationaire](https://github.com/Leowrin/bikecomputer/blob/838127b60191603034ec4ca45707d9925986ca08/logs/2021_11_21_13_23/deltaH.svg)
@@ -43,7 +43,7 @@ Comme présenté dans la figure ci-dessus, l'altitude mesurée varie plus fortem
 ![](https://github.com/Leowrin/bikecomputer/blob/838127b60191603034ec4ca45707d9925986ca08/logs/2021_11_21_14_18/energy_comparison.svg)
 
 Alors que l'énergie pour le déplacement mesuré par GPS varie significativement, l'énergie "mesurée" par le capteur barométrique est quasi-constante au cours du temps et fidèle entre les répliques. Une mesure de correction relativement simple peut alors être réalisée. En additionnant à la courbe de l'énergie une courbe de signe opposé à celles illustrées ci dessus, nous devrions avoir une meilleure estimation de l'énergie dépensée sur un trajet. La courbe de compensation est légèrement inférieur à la pente la plus faible observée sur plusieurs mesures, afin de ne pas sous estimer l'effort.
-Dans la figure ci dessous, l'énergie calculée à partir du capteur barométrique, après 1000 [s], atteint presque 5 [wh] comme dans les trois test précédents. La correction permet d'être bien plus proche des 0 [wh] théorique.
+Dans la figure ci dessous, l'énergie calculée à partir du capteur barométrique, après 1000 [s], atteint presque 5 [wh] comme dans les trois tests précédents. La correction permet d'être bien plus proche des 0 [wh] théorique.
 
 ![](https://github.com/Leowrin/bikecomputer/blob/b1e75aae1cf21141ba0350d3d10ed2afc679459e/images/correction_of_energy.svg)
 
@@ -55,7 +55,7 @@ La correction des pertes de signal GPS est faite relativement simplement.
 
 - Si le signal est perdu en début ou fin de parcours, les données manquantes sont remplacées par le premier ou le dernier point connu. Ceci corrige la position, mais pas la vitesse.
 
-exemple, sur l'image ci-dessous nous pouvons voir un trajet avec quelques trous, qui correspondent à des pertes de signal GPS:
+Exemple, sur l'image ci-dessous nous pouvons voir un trajet avec quelques trous, qui correspondent à des pertes de signal GPS:
 
 ![](https://github.com/Leowrin/bikecomputer/blob/ebb0fb3daeadae9fb65cff8d83b181972b1b2aa5/images/gps_to_correct.svg)
 
@@ -63,4 +63,4 @@ Après interpolation des points manquants nous obtenons ceci:
 
 ![](https://github.com/Leowrin/bikecomputer/blob/ebb0fb3daeadae9fb65cff8d83b181972b1b2aa5/images/gps_corrected.svg)
 
-Cette méthode n'est pas parfaite, elle relie les points manquants par une droite. Or si la perte de donnée a lieu dans une courbe, cette méthode sous estime la distance parcourue. Néanmoins si cette sous estimation a lieu en descente, le cycliste ne fournit de toute manière pas de travail. Si elle a lieu en montée, la principale énergie du cycliste va à l'accumulation d'énergie potentielle, et la sous estimation du déplacement peut-être négligée (hypothèse).
+Cette méthode n'est pas parfaite, elle relie les points manquants par une droite. Or si la perte de données a lieu dans une courbe, cette méthode sous-estime la distance parcourue. Néanmoins si cette sous-estimation a lieu en descente, le cycliste ne fournit de toute manière pas de travail. Si elle a lieu en montée, la principale énergie du cycliste va à l'accumulation d'énergie potentielle, et la sous-estimation du déplacement peut-être négligée (hypothèse).
