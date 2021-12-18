@@ -6,7 +6,7 @@ Le signal GPS n'étant pas garanti tout au long d'un parcours, je ne calcule pas
 
 ### Coordonnées GPS et altitude
 
-* Les coordonnées WGS84 du GPS sont converties en coordonnées lv95, grâce aux [formules](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwjX242zxNn0AhVl8LsIHWsUBAYQFnoECAIQAQ&url=https%3A%2F%2Fwww.swisstopo.admin.ch%2Fcontent%2Fswisstopo-internet%2Ffr%2Ftopics%2Fsurvey%2Freference-systems%2Fswitzerland%2F_jcr_content%2FcontentPar%2Ftabs%2Fitems%2Fdokumente_publikatio%2FtabPar%2Fdownloadlist%2FdownloadItems%2F516_1459343097192.download%2Fch1903wgs84_f.pdf&usg=AOvVaw2wCAyEdCP3e0GxUh4LbiW0) de swisstopo
+* Les coordonnées WGS84 du GPS sont converties en coordonnées lv95, grâce aux [formules](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwjX242zxNn0AhVl8LsIHWsUBAYQFnoECAIQAQ&url=https%3A%2F%2Fwww.swisstopo.admin.ch%2Fcontent%2Fswisstopo-internet%2Ffr%2Ftopics%2Fsurvey%2Freference-systems%2Fswitzerland%2F_jcr_content%2FcontentPar%2Ftabs%2Fitems%2Fdokumente_publikatio%2FtabPar%2Fdownloadlist%2FdownloadItems%2F516_1459343097192.download%2Fch1903wgs84_f.pdf&usg=AOvVaw2wCAyEdCP3e0GxUh4LbiW0) de swisstopo.
 * L'altitude ne peut pas se mesurer directement, car la pression peut varier au niveau de la mer. Par contre la variation d'altitude peux se mesurer selon cette formule : ∆h[m] ~ ∆P[Pa] / 12.
 
 ### Vitesse
