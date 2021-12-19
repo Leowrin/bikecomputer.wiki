@@ -5,7 +5,7 @@ Ces données sont enregistrées puis utilisées pour calculer le travail fournit
 ## Principe de fonctionnement
 Un script python (`logger.py`) se lance au boot du RaspberryPi, il tourne en boucle infinie. Lorsque l'utilisateur met à terre le pin GPIO 16 (par défault), le programme enregistre les données GPS et barométriques toutes les secondes. Lorsque l'utilisateur déconnecte le pin du GND, le programme enregistre toutes les données sur un fichier `logged_data.csv` dans la structure suivante : `/home/pi/bikecomputer/logs/<DATE>/logged_data.csv`. 
 
-Une fois les données enregistrées, l’exécutable `gps` est lancé, il crée un fichier nommé `computed_data.csv` qui contient toutes les données nécessaires à la prochaine étape.
+Une fois les données enregistrées, l’exécutable `gps` est lancé. C'est lui qui calcule toutes les informations nécessaires, tel que les déplacements, la puissance, l'énergie etc.. Il crée un fichier nommé `computed_data.csv` qui contient toutes les données nécessaires à la prochaine étape.
 
 C'est finalement `plotter.py` qui est lancé, il met sous forme de graphe les données calculées à l'étape précédente.
 
